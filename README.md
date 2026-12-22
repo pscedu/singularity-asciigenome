@@ -16,9 +16,9 @@ Copy the
 * `SIF` file
 * and the `asciigenome` script
 
-to `/opt/packages/asciigenome/1.18.0`.
+to `/opt/packages/asciigenome/1.21.1`.
 
-Copy the file `modulefile.lua` to `/opt/modulefiles/asciigenome` as `1.18.0`.
+Copy the file `modulefile.lua` to `/opt/modulefiles/asciigenome` as `1.21.1`.
 
 ## Building the image using the recipe
 

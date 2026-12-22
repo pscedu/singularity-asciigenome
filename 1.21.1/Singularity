@@ -1,0 +1,24 @@
+Bootstrap: docker
+From: debian:trixie
+
+%labels
+    MAINTAINER icaoberg
+    EMAIL icaoberg@psc.edu
+    SUPPORT help@psc.edu
+    REPOSITORY https://github.com/pscedu/singularity-asciigenome
+    COPYRIGHT Copyright © 2021-2026 Pittsburgh Supercomputing Center. All Rights Reserved.    
+    VERSION 1.21.1
+
+%post
+    apt update
+    apt install -y wget unzip default-jdk
+    wget https://github.com/dariober/ASCIIGenome/releases/download/v1.21.1/ASCIIGenome-1.21.1.zip
+    unzip ASCIIGenome-1.21.1.zip
+    cd ASCIIGenome-1.21.1/
+    chmod a+x ASCIIGenome
+    cp ASCIIGenome.jar /usr/local/bin/
+    cp ASCIIGenome /usr/local/bin/
+    mkdir -p /run/user/1000/dconf/
+
+%runscript
+    ASCIIGenome "$@"
